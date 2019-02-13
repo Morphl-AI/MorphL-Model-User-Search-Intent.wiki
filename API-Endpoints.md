@@ -45,3 +45,23 @@ In the above table:
 Sample request using Postman:
 
 ![](https://storage.googleapis.com/morphl-docs/model-user-search-intent/api-single-prediction.png)
+
+#### Batch Predictions Based on Keywords
+
+The endpoint receives a list of keywords and retrieves predictions for each of them.
+
+`POST /search-intent/predictions`
+
+| Params |  Headers | Success | Error |
+| ---| --- | --- | --- |
+| keywords[] | `Authorization:<token>` | `{predictions:[{keyword:<keyword>, informational: <informational>, transactional: <transactional>, navigational:  <navigational>},...], status:1}` | `{status:0, error:"Error message"}`
+
+In the above table:
+- the **keywords[]** parameter represents a list (array) of keywords;
+- **&lt;token&gt;** is the JWT returned by the `/authorize` endpoint;
+- **<keyword>** is one of the received keywords parameters;
+- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represents the probability of a particular intent for a keyword. For each keyword, their sum equals 1. 
+
+Sample request using Postman:
+
+![](https://storage.googleapis.com/morphl-docs/model-user-search-intent/api-batch-predictions.png)
