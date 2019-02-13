@@ -24,3 +24,24 @@ Once you have retrieved the API key & secret, you can make a request to authenti
 Sample request using Postman:
 
 ![](https://storage.googleapis.com/morphl-docs/model-publishers-churning-users/api-authorize.png)
+
+### 2) Retrieving Predictions 
+
+Once a JWT has been retrieved using the `/authorize` endpoint, you can make requests to API endpoints that are responsible for returning predictions. If an invalid JWT is used, the endpoints will return an error with a `401 Unauthorized` HTTP status code.
+
+#### Single Prediction Based on Keyword
+
+```GET /search-intent/predictions/<keyword>```
+
+| Headers | Success | Error |
+| --- | --- | --- |
+| `Authorization:<token>` | `{informational: <informational>, transactional: <transactional>, navigational:  <navigational>,`<br/>`status: 1}` | `{status:0, error:"Error message"}`
+
+In the above table:
+- **<keyword>** is the keyword or query (ex. `iPhone price`, `bookstore nearby`, etc.);
+- **&lt;token&gt;** is the JWT returned by the `/authorize` endpoint;
+- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represents the probability of that particular intent. Their sum equals 1. 
+
+Sample request using Postman:
+
+-
