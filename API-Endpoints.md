@@ -54,13 +54,13 @@ The endpoint receives a list of keywords and retrieves predictions for each of t
 
 | Params |  Headers | Success | Error |
 | ---| --- | --- | --- |
-| keywords[] | `Authorization:<token>` | `{predictions:[{keyword:<keyword>, informational: <informational>, transactional: <transactional>, navigational:  <navigational>},...], status:1}` | `{status:0, error:"Error message"}`
+| `keywords[]` | `Authorization:<token>` | `{predictions:[{keyword:<keyword>, informational: <informational>, transactional: <transactional>, navigational:  <navigational>},...], status:1}` | `{status:0, error:"Error message"}`
 
 In the above table:
 - the **keywords[]** parameter represents a list (array) of keywords;
 - **&lt;token&gt;** is the JWT returned by the `/authorize` endpoint;
-- **<keyword>** is one of the received keywords parameters;
-- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represent the probability of a particular intent for a keyword. For each keyword, their sum equals 1. 
+- **&lt;keyword&gt;** is one of the received keywords parameters;
+- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represent the probability of a particular intent for a keyword. For each keyword, their sum equals 1.
 
 Sample request using Postman:
 
