@@ -35,10 +35,10 @@ Once a JWT has been retrieved using the `/authorize` endpoint, you can make requ
 
 | Headers | Success | Error |
 | --- | --- | --- |
-| `Authorization:<token>` | `{informational: <informational>, transactional: <transactional>, navigational:  <navigational>,`<br/>`status: 1}` | `{status:0, error:"Error message"}`
+| `Authorization:<token>` | `{informational: <informational>, transactional: <transactional>, navigational:  <navigational>, status: 1}` | `{status:0, error:"Error message"}`
 
 In the above table:
-- **<keyword>** is the keyword or query (ex. `iPhone price`, `bookstore nearby`, etc.);
+- **&lt;keyword&gt;** is the keyword or query (ex. `iPhone price`, `bookstore nearby`, etc.);
 - **&lt;token&gt;** is the JWT returned by the `/authorize` endpoint;
 - **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represents the probability of that particular intent. Their sum equals 1. 
 
