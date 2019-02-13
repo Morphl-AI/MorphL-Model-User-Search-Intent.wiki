@@ -40,7 +40,7 @@ Once a JWT has been retrieved using the `/authorize` endpoint, you can make requ
 In the above table:
 - **&lt;keyword&gt;** is the keyword or query (ex. `iPhone price`, `bookstore nearby`, etc.);
 - **&lt;token&gt;** is the JWT returned by the `/authorize` endpoint;
-- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represents the probability of that particular intent. Their sum equals 1. 
+- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represent the probability of that particular intent. Their sum equals 1. 
 
 Sample request using Postman:
 
@@ -60,7 +60,7 @@ In the above table:
 - the **keywords[]** parameter represents a list (array) of keywords;
 - **&lt;token&gt;** is the JWT returned by the `/authorize` endpoint;
 - **<keyword>** is one of the received keywords parameters;
-- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represents the probability of a particular intent for a keyword. For each keyword, their sum equals 1. 
+- **&lt;informational&gt;**, **&lt;transactional&gt;**, **&lt;navigational&gt;** are floating point numbers between 0 and 1 that represent the probability of a particular intent for a keyword. For each keyword, their sum equals 1. 
 
 Sample request using Postman:
 
